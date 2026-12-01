@@ -1,0 +1,11 @@
+target/
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Credenciales privadas de Firebase
+*-firebase-adminsdk-*.json
+firebase-key.json
