@@ -1,5 +1,7 @@
 {
+  "version": 2,
+  "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index?path=$1" }
+    { "source": "/api/:path*", "destination": "/api/index" }
   ]
 }

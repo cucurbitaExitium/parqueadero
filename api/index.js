@@ -273,9 +273,8 @@ module.exports = async function handler(req, res) {
   try {
     const db = initFirebase();
     await asegurarDatos(db);
-    const ruta = (req.query && req.query.path)
-      ? String(req.query.path)
-      : String(req.url || '').split('?')[0].replace(/^\/api\/?/, '').replace(/\/+$/, '');
+    const ruta = String(req.url || '').split('?')[0].replace(/^\/api\/?/, '').replace(/\/+$/, '') ||
+      String((req.query && req.query.path) || '').replace(/^\/+/, '').replace(/\/+$/, '');
     const parts = ruta.split('/').filter(Boolean);
 
     if (parts[0] === 'auth') {
