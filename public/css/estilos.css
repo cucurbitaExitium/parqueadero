@@ -1,0 +1,297 @@
+:root {
+    --azul-oscuro: #14213d;
+    --azul: #1f4e9c;
+    --ambar: #f2a900;
+    --verde: #2e9e6b;
+    --rojo: #d64545;
+    --fondo: #f3f5f9;
+    --borde: #e2e6ee;
+}
+
+body {
+    background: var(--fondo);
+    color: #1d2433;
+}
+
+.barra-superior {
+    background: var(--azul-oscuro);
+    color: #fff;
+    padding: 14px 0;
+}
+
+.indice {
+    display: flex;
+    gap: 4px;
+}
+
+.indice-link {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, .7);
+    padding: 6px 8px;
+    font-size: .85rem;
+}
+
+.indice-link:hover,
+.indice-link.activo {
+    color: #fff;
+    border-bottom-color: var(--ambar);
+}
+
+.usuario-activo {
+    color: rgba(255, 255, 255, .8);
+    font-size: .78rem;
+}
+
+.panel-acceso {
+    min-height: 100%;
+    padding: 28px;
+}
+
+.panel-registro {
+    border-top: 4px solid var(--ambar);
+}
+
+.etiqueta-acceso {
+    color: var(--azul);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.titulo-acceso {
+    font-size: 1.65rem;
+    margin: 8px 0;
+}
+
+.texto-acceso {
+    color: #6b7487;
+    margin-bottom: 24px;
+}
+
+.enlace-acceso {
+    color: #6b7487;
+    font-size: .9rem;
+    margin: 18px 0 0;
+    text-align: center;
+}
+
+.enlace {
+    background: none;
+    border: 0;
+    color: var(--azul);
+    font-weight: 600;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.enlace:hover {
+    color: #173d7a;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--azul);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
+}
+
+/* Tarjetas de resumen */
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta .etiqueta {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6b7487;
+}
+
+.tarjeta .valor {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.tarjeta .detalle {
+    font-size: .85rem;
+    color: #6b7487;
+}
+
+.progress {
+    height: 6px;
+}
+
+.progress-bar {
+    background: var(--verde);
+}
+
+.progress-bar.lleno {
+    background: var(--rojo);
+}
+
+/* Paneles */
+.panel {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.titulo-panel {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.form-label {
+    font-size: .8rem;
+    color: #6b7487;
+    margin-bottom: 2px;
+}
+
+.btn-primario {
+    background: var(--azul);
+    color: #fff;
+}
+
+.btn-primario:hover {
+    background: #173d7a;
+    color: #fff;
+}
+
+.btn-secundario {
+    background: var(--ambar);
+    color: #1d2433;
+    font-weight: 500;
+}
+
+.btn-secundario:hover {
+    background: #d99700;
+}
+
+/* Tablas */
+.table thead th {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6b7487;
+    font-weight: 600;
+    border-bottom: 2px solid var(--borde);
+}
+
+.placa {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    background: #fff7d6;
+    border: 1px solid #e8c84a;
+    border-radius: 6px;
+    padding: 2px 8px;
+    letter-spacing: .05em;
+}
+
+.vacio {
+    text-align: center;
+    color: #8a93a6;
+    padding: 24px 0;
+}
+
+/* Recibo */
+.recibo {
+    background: #fff;
+    border: 1px dashed #9aa5bd;
+    border-left: 5px solid var(--verde);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.recibo h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.recibo .total {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.recibo dl {
+    margin: 0;
+}
+
+.recibo dt {
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: #6b7487;
+    font-weight: 500;
+}
+
+.recibo dd {
+    margin-bottom: .4rem;
+}
+
+/* Mapa de espacios */
+.mapa {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+}
+
+.espacio {
+    border-radius: 8px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: .8rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.espacio.libre {
+    background: #e6f6ee;
+    color: #1d6b49;
+    border-color: #b6e2cb;
+}
+
+.espacio.ocupado {
+    background: #fbe7e7;
+    color: #9c2b2b;
+    border-color: #efbcbc;
+}
+
+.leyenda {
+    display: flex;
+    gap: 18px;
+    font-size: .85rem;
+    color: #6b7487;
+}
+
+.punto {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.punto.libre {
+    background: var(--verde);
+}
+
+.punto.ocupado {
+    background: var(--rojo);
+}

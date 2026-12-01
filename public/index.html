@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parqueadero</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="barra-superior">
+    <div class="container d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+            <div class="logo">P</div>
+            <div>
+                <h1 class="h5 mb-0">Parqueadero</h1>
+                <small class="text-white-50">Control de entradas y salidas</small>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span class="usuario-activo d-none" id="usuario-activo"></span>
+            <button class="btn btn-sm btn-outline-light d-none" id="btn-cambiar-cuenta" type="button">Cambiar cuenta</button>
+            <small class="text-white-50" id="reloj"></small>
+        </div>
+    </div>
+</header>
+
+<main class="container py-4">
+
+    <div id="alertas"></div>
+
+    <section id="vista-acceso" class="vista mb-4">
+        <div class="row justify-content-center g-4">
+            <div class="col-lg-5">
+                <div class="panel panel-acceso">
+                    <span class="etiqueta-acceso">Cuenta existente</span>
+                    <h2 class="titulo-acceso">Bienvenido de nuevo</h2>
+                    <form id="form-login" class="d-grid gap-3">
+                        <div><label class="form-label" for="login-usuario">Usuario</label><input id="login-usuario" class="form-control" required></div>
+                        <div><label class="form-label" for="login-clave">Clave</label><input id="login-clave" class="form-control" type="password" required></div>
+                        <button class="btn btn-primario" type="submit">Iniciar sesion</button>
+                    </form>
+                    <p class="enlace-acceso">¿Eres nuevo? Crea una cuenta <button class="enlace" id="ir-registro" type="button">Aquí</button></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vista-registro" class="vista mb-4 d-none">
+        <div class="row justify-content-center"><div class="col-lg-5"><div class="panel panel-acceso panel-registro">
+            <span class="etiqueta-acceso">Nuevo usuario</span><h2 class="titulo-acceso">Crea tu cuenta</h2>
+            <form id="form-registro" class="d-grid gap-3">
+                <div><label class="form-label" for="registro-usuario">Usuario</label><input id="registro-usuario" class="form-control" minlength="3" required></div>
+                <div><label class="form-label" for="registro-correo">Correo electrónico</label><input id="registro-correo" class="form-control" type="email" placeholder="correo@ejemplo.com" required></div>
+                <div><label class="form-label" for="registro-clave">Clave</label><input id="registro-clave" class="form-control" type="password" minlength="6" required></div>
+                <button class="btn btn-secundario" type="submit">Registrar cuenta</button>
+            </form>
+            <p class="enlace-acceso">¿Ya tienes una cuenta? <button class="enlace" id="ir-login" type="button">Inicia sesion</button></p>
+        </div></div></div>
+    </section>
+
+    <section id="vista-parqueadero" class="vista d-none">
+
+    <section id="panel-usuarios-admin" class="panel mb-4 d-none">
+        <span class="etiqueta-acceso">Administracion</span><h2 class="h6 titulo-panel">Crear usuario</h2>
+        <form id="form-usuario-admin" class="row g-2 align-items-end">
+            <div class="col-md-3"><label class="form-label" for="admin-nuevo-usuario">Usuario</label><input id="admin-nuevo-usuario" class="form-control" required></div>
+            <div class="col-md-3"><label class="form-label" for="admin-nuevo-correo">Correo electrónico</label><input id="admin-nuevo-correo" class="form-control" type="email" required></div>
+            <div class="col-md-3"><label class="form-label" for="admin-nueva-clave">Clave</label><input id="admin-nueva-clave" class="form-control" type="password" required></div>
+            <div class="col-md-2"><label class="form-label" for="admin-nuevo-rol">Tipo de usuario</label><select id="admin-nuevo-rol" class="form-select"><option value="CLIENTE">Cliente</option><option value="ADMIN">Administrador</option></select></div>
+            <div class="col-md-2"><button class="btn btn-primario w-100" type="submit">Crear usuario</button></div>
+        </form>
+    </section>
+
+    <!-- Resumen -->
+    <section class="row g-3 mb-4" id="resumen">
+        <div class="col-6 col-lg-3">
+            <div class="tarjeta">
+                <span class="etiqueta">Carros</span>
+                <span class="valor" id="carros-disp">-</span>
+                <span class="detalle" id="carros-detalle">disponibles</span>
+                <div class="progress mt-2"><div class="progress-bar" id="carros-barra" style="width:0%"></div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="tarjeta">
+                <span class="etiqueta">Motos</span>
+                <span class="valor" id="motos-disp">-</span>
+                <span class="detalle" id="motos-detalle">disponibles</span>
+                <div class="progress mt-2"><div class="progress-bar" id="motos-barra" style="width:0%"></div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="tarjeta">
+                <span class="etiqueta">Vehiculos dentro</span>
+                <span class="valor" id="total-dentro">-</span>
+                <span class="detalle">en este momento</span>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="tarjeta">
+                <span class="etiqueta">Ingresos de hoy</span>
+                <span class="valor" id="ingresos">-</span>
+                <span class="detalle" id="tarifas">&nbsp;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formularios -->
+    <section class="row g-3 mb-4" id="panel-operaciones">
+        <div class="col-lg-6">
+            <div class="panel">
+                <h2 class="h6 titulo-panel">Registrar entrada</h2>
+                <form id="form-entrada" class="row g-2">
+                    <div class="col-sm-4">
+                        <label class="form-label" for="entrada-nombre">Nombre</label>
+                        <input id="entrada-nombre" class="form-control" maxlength="100"
+                               placeholder="Nombre completo" autocomplete="name" required>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="form-label" for="entrada-placa">Placa</label>
+                        <input id="entrada-placa" class="form-control text-uppercase" maxlength="7"
+                               placeholder="ABC123" autocomplete="off" required>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="form-label" for="entrada-tipo">Tipo</label>
+                        <select id="entrada-tipo" class="form-select">
+                            <option value="CARRO">Carro</option>
+                            <option value="MOTO">Moto</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 d-flex align-items-end">
+                        <button class="btn btn-primario w-100" type="submit">Entrada</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <h2 class="h6 titulo-panel">Registrar salida</h2>
+                <form id="form-salida" class="row g-2">
+                    <div class="col-sm-9">
+                        <label class="form-label" for="salida-placa">Placa</label>
+                        <input id="salida-placa" class="form-control text-uppercase" maxlength="7"
+                               placeholder="ABC123" autocomplete="off" required>
+                    </div>
+                    <div class="col-sm-3 d-flex align-items-end">
+                        <button class="btn btn-secundario w-100" type="submit">Salida</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recibo de la ultima salida -->
+    <section id="recibo" class="recibo d-none mb-4"></section>
+
+    <!-- Tablas -->
+    <section class="panel">
+        <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-dentro" type="button">Dentro ahora</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-historial" type="button">Historial</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-espacios" type="button">Espacios</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-dentro">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Nombre</th><th>Placa</th><th>Tipo</th><th>Espacio</th><th>Entrada</th><th>Tiempo</th><th class="text-end">Cobro estimado</th></tr></thead>
+                        <tbody id="tabla-dentro"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tab-historial">
+                <div class="d-flex justify-content-end mb-2">
+                    <button id="btn-borrar-historial" class="btn btn-sm btn-outline-danger d-none" type="button">
+                        Borrar historial
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Nombre</th><th>Placa</th><th>Tipo</th><th>Espacio</th><th>Entrada</th><th>Salida</th><th class="text-end">Valor pagado</th></tr></thead>
+                        <tbody id="tabla-historial"></tbody>
+                    </table>
+                </div>
+                <small class="text-muted">Se muestran las ultimas 50 salidas.</small>
+            </div>
+            <div class="tab-pane fade" id="tab-espacios">
+                <div id="mapa-espacios" class="mapa"></div>
+                <div class="leyenda mt-3">
+                    <span><i class="punto libre"></i> Libre</span>
+                    <span><i class="punto ocupado"></i> Ocupado</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
